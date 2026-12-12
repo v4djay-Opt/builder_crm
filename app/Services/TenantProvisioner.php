@@ -58,7 +58,31 @@ class TenantProvisioner
             }
         });
 
+        $this->provisionPipeline($tenant);
+
         return $roles;
+    }
+
+    /** Default pipeline stages per docs/06 — system keys protected, custom stages allowed. */
+    public function provisionPipeline(Tenant $tenant): void
+    {
+        $stages = [
+            ['new', 'New', 1, false, '#64748B'],
+            ['contacted', 'Contacted', 2, false, '#2563EB'],
+            ['qualified', 'Qualified', 3, false, '#7C3AED'],
+            ['visit_planned', 'Site Visit Planned', 4, false, '#D97706'],
+            ['visit_done', 'Site Visit Done', 5, false, '#0891B2'],
+            ['negotiation', 'Negotiation', 6, false, '#DB2777'],
+            ['booking_pending', 'Booking Pending', 7, false, '#EA580C'],
+            ['won', 'Booked / Won', 8, true, '#16A34A'],
+            ['lost', 'Lost / Invalid', 9, true, '#DC2626'],
+        ];
+        foreach ($stages as [$key, $name, $order, $terminal, $color]) {
+            \App\Models\PipelineStage::withoutTenantScope()->firstOrCreate(
+                ['tenant_id' => $tenant->id, 'system_key' => $key],
+                ['name' => $name, 'sort_order' => $order, 'is_terminal' => $terminal, 'is_system' => true, 'color' => $color]
+            );
+        }
     }
 
     /** Create a membership and attach roles by preset name. */

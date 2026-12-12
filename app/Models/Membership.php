@@ -28,14 +28,12 @@ class Membership extends Model
     public function roles()
     {
         return $this->belongsToMany(Role::class, 'membership_roles')
-            ->wherePivot('tenant_id', $this->tenant_id)
             ->withTimestamps();
     }
 
     public function teams()
     {
         return $this->belongsToMany(Team::class, 'team_members')
-            ->wherePivot('tenant_id', $this->tenant_id)
             ->withTimestamps();
     }
 }
