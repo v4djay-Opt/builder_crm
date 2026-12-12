@@ -1,6 +1,9 @@
 <div>
     <x-page-header :title="$booking->booking_number ?? 'Draft booking'" :subtitle="$booking->project->name.' · Unit '.$booking->unit->unit_number">
         <a href="{{ route('bookings.index') }}" class="min-h-[40px] rounded-lg border border-line bg-white px-4 py-2 text-[13px] cursor-pointer flex items-center">All bookings</a>
+        @if(in_array($booking->status, ['booked', 'completed', 'cancellation_requested', 'cancelled']))
+            <a href="{{ route('bookings.payments', $booking->id) }}" class="min-h-[40px] rounded-lg bg-primary px-4 py-2 text-[13px] font-semibold text-white cursor-pointer flex items-center">Payments</a>
+        @endif
     </x-page-header>
 
     @if($errorMessage)

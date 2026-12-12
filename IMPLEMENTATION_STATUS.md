@@ -62,7 +62,7 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 | Demo phase 4: plan template, 12 bookings, 60 instalments, mixed states | DONE | crm:seed-demo --phase=4 |
 | Payment plan template admin UI | PARTIAL | seeded + snapshot logic done; editor UI pending |
 | Token/deposit handling pre-approval | PARTIAL | payments land in P5 |
-## P5 — Payments & documents — IN PROGRESS
+## P5 — Payments & documents
 | Item | Status | Evidence |
 |---|---|---|
 | Schema: payments/allocations/demands/receipts/documents (append-only ledger) | DONE | 2026_01_05_000001 |
@@ -72,8 +72,10 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 | Position: net received (both legs), contract balance, due/overdue boundary, credit | DONE | test_due_and_overdue, overpayment |
 | Idempotent posting replay, booking-status guard | DONE | tests |
 | Demands issuance service | DONE | issueDemand + sequence |
-| Payments UI, receipt PDF (dompdf), demands UI, documents manager | NOT RUN | next |
-| Demo phase 5 seed | NOT RUN | next |
+| Payments UI: post/auto+manual allocation preview, reversal request/approve, demands, ledger, position KPIs | DONE | livewire/bookings/payments, PaymentsSmokeTest 2/2 |
+| Demo phase 5: payments/partials/credit/reversal/demands | DONE | crm:seed-demo --phase=5 |
+| Receipt PDF download (dompdf) + reversal note | PARTIAL | snapshot immutable in DB; PDF rendering pending |
+| Documents manager (upload/list/authorize download) | NOT RUN | next |
 ## P6 — Partners & post-sales — pending
 ## P7 — Integrations — pending
 ## P8 — Communication & PWA — pending

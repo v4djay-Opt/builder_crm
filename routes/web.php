@@ -50,6 +50,7 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::livewire('/bookings', 'bookings.index')->name('bookings.index');
     Route::livewire('/bookings/create', 'bookings.create')->name('bookings.create');
     Route::livewire('/bookings/{bookingId}', 'bookings.show')->name('bookings.show');
+    Route::livewire('/bookings/{bookingId}/payments', 'bookings.payments')->name('bookings.payments');
     Route::livewire('/customers', 'customers.index')->name('customers.index');
     Route::livewire('/customers/{customerId}', 'customers.show')->name('customers.show');
 });
