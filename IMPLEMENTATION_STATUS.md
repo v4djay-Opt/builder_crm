@@ -62,7 +62,18 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 | Demo phase 4: plan template, 12 bookings, 60 instalments, mixed states | DONE | crm:seed-demo --phase=4 |
 | Payment plan template admin UI | PARTIAL | seeded + snapshot logic done; editor UI pending |
 | Token/deposit handling pre-approval | PARTIAL | payments land in P5 |
-## P5 — Payments & documents — pending
+## P5 — Payments & documents — IN PROGRESS
+| Item | Status | Evidence |
+|---|---|---|
+| Schema: payments/allocations/demands/receipts/documents (append-only ledger) | DONE | 2026_01_05_000001 |
+| LedgerService: post with exact-sum allocations, oldest-unpaid default, unallocated credit | DONE | LedgerServiceTest 8/8 |
+| Reversal = negative compensating entry + mirrored allocations, no self-approval, originals preserved | DONE | test_reversal...entry |
+| Receipt issuance: immutable sequence RC-00001 + frozen snapshot w/ amount in words | DONE | test_post_payment...receipt |
+| Position: net received (both legs), contract balance, due/overdue boundary, credit | DONE | test_due_and_overdue, overpayment |
+| Idempotent posting replay, booking-status guard | DONE | tests |
+| Demands issuance service | DONE | issueDemand + sequence |
+| Payments UI, receipt PDF (dompdf), demands UI, documents manager | NOT RUN | next |
+| Demo phase 5 seed | NOT RUN | next |
 ## P6 — Partners & post-sales — pending
 ## P7 — Integrations — pending
 ## P8 — Communication & PWA — pending
