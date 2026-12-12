@@ -29,7 +29,23 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 | Smoke tests: /inventory /projects render, guest redirect | DONE | InventorySmokeTest 4/4 |
 | Full suite | DONE | 36/36 passing on MySQL 8.4 |
 | Live unit concurrency (two HTTP processes) | PARTIAL | proven via row-lock + unique key + 409 unit tests; multi-process HTTP race not separately scripted |
-## P3 — Leads & sales — pending
+## P3 — Leads & sales
+| Item | Status | Evidence |
+|---|---|---|
+| Schema: contacts/leads/submissions/dupes/stages/activities/rules/cursors/followups/visits | DONE | 2026_01_03_000001 |
+| LeadIntakeService: unified intake, E.164, idempotent replay, exact-attach/fuzzy-review dedupe, needs-review preservation | DONE | LeadIntakeTest 11/11 |
+| Scoring 0-100 with reasons, hot/warm/cold | DONE | ScoringService + tests |
+| Assignment: rules priority + atomic round-robin cursor, no deactivated users | DONE | AssignmentService + tests |
+| Stage transitions: version check 409, won-lock, lost reason mandatory, reopen w/ reason | DONE | StageTransitionService + tests |
+| Follow-ups: create/complete/reschedule-history, lead next = earliest open | DONE | FollowUpService + tests |
+| Visits: schedule/reschedule-history/complete requires outcome+feedback | DONE | SiteVisitService + tests |
+| Leads table (server filters/sort/pagination), detail timeline, kanban drag/drop, follow-ups & visits screens | DONE | LeadSmokeTest 2/2 |
+| Demo phase 3: 120 leads, mixed stages/followups/visits/review queue | DONE | crm:seed-demo --phase=3 |
+| Pipeline stage admin UI (add/reorder/rename custom stages) | PARTIAL | stages seeded + transitions enforced; admin editor pending |
+| Custom field slots (5) settings UI + rendering | PARTIAL | schema ready; settings UI pending |
+| Assignment rules management UI | PARTIAL | service ready; admin UI pending |
+| Unassigned/review queue screens, bulk ops preview | PARTIAL | data model ready (lead_submissions.resolution); screens pending |
+| CSV/XLSX import with mapping + export | NOT RUN | scheduled in P7 |
 ## P4 — Bookings & customers — pending
 ## P5 — Payments & documents — pending
 ## P6 — Partners & post-sales — pending

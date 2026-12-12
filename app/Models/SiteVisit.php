@@ -13,6 +13,11 @@ class SiteVisit extends Model
 
     protected $guarded = [];
 
+    public function lead() { return $this->belongsTo(Lead::class); }
+    public function project() { return $this->belongsTo(Project::class); }
+    public function assignee() { return $this->belongsTo(Membership::class, 'assignee_membership_id'); }
+    public function reschedules() { return $this->hasMany(SiteVisitReschedule::class); }
+
     protected $casts = [
         'payload' => 'array',
         'data' => 'array',

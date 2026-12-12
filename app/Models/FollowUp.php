@@ -13,6 +13,10 @@ class FollowUp extends Model
 
     protected $guarded = [];
 
+    public function lead() { return $this->belongsTo(Lead::class); }
+    public function assignee() { return $this->belongsTo(Membership::class, 'assignee_membership_id'); }
+    public function reschedules() { return $this->hasMany(FollowUpReschedule::class); }
+
     protected $casts = [
         'payload' => 'array',
         'data' => 'array',

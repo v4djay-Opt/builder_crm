@@ -42,4 +42,9 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::livewire('/projects', 'projects.index')->name('projects.index');
     Route::livewire('/projects/{projectId}', 'projects.show')->name('projects.show');
     Route::livewire('/inventory', 'inventory.index')->name('inventory.index');
+    Route::livewire('/leads', 'leads.index')->name('leads.index');
+    Route::livewire('/leads/{leadId}', 'leads.show')->name('leads.show');
+    Route::livewire('/pipeline', 'pipeline.index')->name('pipeline.index');
+    Route::livewire('/follow-ups', 'followups.index')->name('followups.index');
+    Route::livewire('/visits', 'visits.index')->name('visits.index');
 });
