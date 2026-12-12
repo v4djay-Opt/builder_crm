@@ -29,7 +29,7 @@ class Index extends Component
     /** Same transition service for drag/drop and keyboard — enforced server-side. */
     public function moveCard(string $leadId, string $toStageId, int $version): void
     {
-        abort_unless(app(AccessService::class)->can(app(TenantContext::class)->membership(), 'lead.write'), 403);
+        abort_unless(app(AccessService::class)->can(app(TenantContext::class)->membership(), 'lead.update'), 403);
         $lead = Lead::findOrFail($leadId);
         try {
             app(StageTransitionService::class)->move($lead, $toStageId, $version);
@@ -64,7 +64,7 @@ class Index extends Component
         return view('livewire.pipeline.index', [
             'columns' => $columns,
             'projects' => \App\Models\Project::where('status', 'active')->orderBy('name')->get(),
-            'canWrite' => $access->can($membership, 'lead.write'),
+            'canWrite' => $access->can($membership, 'lead.update'),
         ]);
     }
 }

@@ -47,4 +47,9 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::livewire('/pipeline', 'pipeline.index')->name('pipeline.index');
     Route::livewire('/follow-ups', 'followups.index')->name('followups.index');
     Route::livewire('/visits', 'visits.index')->name('visits.index');
+    Route::livewire('/bookings', 'bookings.index')->name('bookings.index');
+    Route::livewire('/bookings/create', 'bookings.create')->name('bookings.create');
+    Route::livewire('/bookings/{bookingId}', 'bookings.show')->name('bookings.show');
+    Route::livewire('/customers', 'customers.index')->name('customers.index');
+    Route::livewire('/customers/{customerId}', 'customers.show')->name('customers.show');
 });

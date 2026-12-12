@@ -46,7 +46,7 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 | Assignment rules management UI | PARTIAL | service ready; admin UI pending |
 | Unassigned/review queue screens, bulk ops preview | PARTIAL | data model ready (lead_submissions.resolution); screens pending |
 | CSV/XLSX import with mapping + export | NOT RUN | scheduled in P7 |
-## P4 — Bookings & customers — IN PROGRESS
+## P4 — Bookings & customers
 | Item | Status | Evidence |
 |---|---|---|
 | Schema: customers/co-applicants/plan templates/bookings/approvals/instalments | DONE | 2026_01_04_000001 |
@@ -57,8 +57,11 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 | Cancellation: request→approve (no self-approval), unit release only on approval, lead reopen, original preserved | DONE | test_cancellation_workflow |
 | Idempotency key replay | DONE | test_idempotency_key |
 | SequenceService: atomic per-tenant booking numbers | DONE | sequences row-lock |
-| Booking wizard UI, approvals queue UI, customers UI, KYC, plan template admin | NOT RUN | next |
-| Demo phase 4 seed | NOT RUN | next |
+| Booking wizard (4-step), detail w/ approve/reject/cancel workflow UI | DONE | livewire/bookings, BookingSmokeTest 2/2 |
+| Customers list/detail, restricted KYC (last-4 only) | DONE | livewire/customers |
+| Demo phase 4: plan template, 12 bookings, 60 instalments, mixed states | DONE | crm:seed-demo --phase=4 |
+| Payment plan template admin UI | PARTIAL | seeded + snapshot logic done; editor UI pending |
+| Token/deposit handling pre-approval | PARTIAL | payments land in P5 |
 ## P5 — Payments & documents — pending
 ## P6 — Partners & post-sales — pending
 ## P7 — Integrations — pending

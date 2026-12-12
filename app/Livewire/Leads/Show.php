@@ -74,7 +74,7 @@ class Show extends Component
 
     private function canWrite(): bool
     {
-        return app(AccessService::class)->can(app(TenantContext::class)->membership(), 'lead.write');
+        return app(AccessService::class)->can(app(TenantContext::class)->membership(), 'lead.update');
     }
 
     public function moveStage(): void
