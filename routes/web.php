@@ -55,4 +55,8 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::get('/receipts/{receiptId}/pdf', [ReceiptController::class, 'download'])->name('receipts.pdf');
     Route::livewire('/customers', 'customers.index')->name('customers.index');
     Route::livewire('/customers/{customerId}', 'customers.show')->name('customers.show');
+
+        // P6 — partners & post-sales
+        Route::get('/partners', \App\Livewire\Partners\Index::class)->name('partners.index');
+        Route::get('/post-sales', \App\Livewire\PostSales\Index::class)->name('postsales.index');
 });
