@@ -46,7 +46,19 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 | Assignment rules management UI | PARTIAL | service ready; admin UI pending |
 | Unassigned/review queue screens, bulk ops preview | PARTIAL | data model ready (lead_submissions.resolution); screens pending |
 | CSV/XLSX import with mapping + export | NOT RUN | scheduled in P7 |
-## P4 — Bookings & customers — pending
+## P4 — Bookings & customers — IN PROGRESS
+| Item | Status | Evidence |
+|---|---|---|
+| Schema: customers/co-applicants/plan templates/bookings/approvals/instalments | DONE | 2026_01_04_000001 |
+| BookingService: draft→submit→approve under unit lock, immutable price snapshot, self-approval ban | DONE | BookingServiceTest 7/7 |
+| Double-booking race: second approval gets 409, single occupancy row | DONE | test_two_bookings_same_unit_only_one_approved |
+| Price-change-between-draft-and-approval forces re-quote | DONE | test_price_change...requote |
+| Schedule builder: sums exact, rounding remainder in last instalment, milestone dues nullable | DONE | test_schedule_sums_exactly |
+| Cancellation: request→approve (no self-approval), unit release only on approval, lead reopen, original preserved | DONE | test_cancellation_workflow |
+| Idempotency key replay | DONE | test_idempotency_key |
+| SequenceService: atomic per-tenant booking numbers | DONE | sequences row-lock |
+| Booking wizard UI, approvals queue UI, customers UI, KYC, plan template admin | NOT RUN | next |
+| Demo phase 4 seed | NOT RUN | next |
 ## P5 — Payments & documents — pending
 ## P6 — Partners & post-sales — pending
 ## P7 — Integrations — pending
