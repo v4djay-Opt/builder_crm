@@ -61,7 +61,7 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 @if($payment->receipt)
-                                    <span class="text-[12px] font-medium text-primary">{{ $payment->receipt->receipt_number }}</span>
+                                    <a href="{{ route('receipts.pdf', $payment->receipt->id) }}" class="text-[12px] font-medium text-primary hover:underline" title="Download receipt PDF">{{ $payment->receipt->receipt_number }} ⭳</a>
                                 @endif
                                 @if($payment->kind === 'payment' && $payment->status === 'posted' && ! $payment->reversal_status && $canReverse)
                                     <button type="button" wire:click="startReverse('{{ $payment->id }}')" class="min-h-[32px] rounded-lg px-2 text-[12px] font-medium text-red-600 hover:underline cursor-pointer">Reverse</button>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ReceiptController;
 use App\Services\AuditService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -51,6 +52,7 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::livewire('/bookings/create', 'bookings.create')->name('bookings.create');
     Route::livewire('/bookings/{bookingId}', 'bookings.show')->name('bookings.show');
     Route::livewire('/bookings/{bookingId}/payments', 'bookings.payments')->name('bookings.payments');
+    Route::get('/receipts/{receiptId}/pdf', [ReceiptController::class, 'download'])->name('receipts.pdf');
     Route::livewire('/customers', 'customers.index')->name('customers.index');
     Route::livewire('/customers/{customerId}', 'customers.show')->name('customers.show');
 });

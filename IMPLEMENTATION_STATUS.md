@@ -74,7 +74,7 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 | Demands issuance service | DONE | issueDemand + sequence |
 | Payments UI: post/auto+manual allocation preview, reversal request/approve, demands, ledger, position KPIs | DONE | livewire/bookings/payments, PaymentsSmokeTest 2/2 |
 | Demo phase 5: payments/partials/credit/reversal/demands | DONE | crm:seed-demo --phase=5 |
-| Receipt PDF download (dompdf) + reversal note | PARTIAL | snapshot immutable in DB; PDF rendering pending |
+| Receipt PDF download (dompdf), authorized, tenant-isolated | DONE | ReceiptPdfTest 2/2 — reversal note template pending |
 | Documents manager (upload/list/authorize download) | NOT RUN | next |
 ## P6 — Partners & post-sales — pending
 ## P7 — Integrations — pending
