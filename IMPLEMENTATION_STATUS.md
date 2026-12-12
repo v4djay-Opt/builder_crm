@@ -132,6 +132,7 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 | Security headers, session timeout, request IDs | DONE | bootstrap/app.php middleware from P1 |
 | Tenant isolation fail-closed | DONE | proven across suites incl. cross-tenant tests |
 | Rate limiting on API endpoints | DONE | throttle:60,1 on lead API |
-| Full test suite on MySQL 8.4 | SEE BELOW | final run in progress |
+| Full test suite on MySQL 8.4 | DONE | 88/88 passed, 283 assertions, 2026-12-12 |
 | Browser/E2E tests | NOT RUN | no browser runtime in this environment — honestly reported |
+| Vite production build | DONE | npm run build ✓ 252KB app.js gz 86KB |
 | TOTP MFA | NOT RUN | deferred per plan constraints |
