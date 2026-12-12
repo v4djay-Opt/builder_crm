@@ -50,3 +50,9 @@ even though the first deployment serves one builder, per docs/02/05.
 No antivirus engine exists on this machine. Document quarantine performs MIME magic-byte,
 extension, size and structural validation only, and the scan state is labelled
 `checks_passed`, not antivirus-verified. ClamAV or equivalent must be wired before production.
+
+## D10 — Dev DB rebuild during P1
+The stock sessions migration used an integer user_id. Because only reproducible demo
+data existed, `migrate:fresh` ran once on the dev DB `builder_crm` (2026-12-12) to apply
+the corrected migration. From here on the dev DB receives forward migrations only;
+`migrate:fresh` is confined to `builder_crm_test` / `builder_crm_restore_check`.

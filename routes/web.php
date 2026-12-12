@@ -1,7 +1,42 @@
 <?php
 
+use App\Services\AuditService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware('guest')->group(function () {
+    Route::livewire('/login', 'auth.login')->name('login');
+    Route::livewire('/forgot-password', 'auth.forgot-password')->name('password.request');
+    Route::livewire('/reset-password/{token}', 'auth.reset-password')->name('password.reset');
+});
+
+Route::post('/logout', function (Request $request) {
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->route('login');
+})->middleware('auth')->name('logout');
+
+Route::post('/tenant/switch', function (Request $request) {
+    $user = Auth::user();
+    $tenantId = $request->input('tenant_id');
+    $valid = $user->activeMemberships()->where('tenant_id', $tenantId)->exists();
+    abort_unless($valid, 403, 'Not a member of that company.');
+    $request->session()->regenerate();
+    $request->session()->put('tenant_id', $tenantId);
+    app(AuditService::class)->record('tenant.switch', 'tenant', $tenantId);
+
+    return redirect()->route('dashboard');
+})->middleware(['auth', 'tenant'])->name('tenant.switch');
+
+Route::middleware(['auth', 'tenant'])->group(function () {
+    Route::livewire('/', 'dashboard')->name('dashboard');
+    Route::livewire('/profile', 'profile')->name('profile');
+    Route::livewire('/users', 'users.index')->name('users.index');
+    Route::livewire('/users/roles', 'users.roles')->name('users.roles');
+    Route::livewire('/users/teams', 'users.teams')->name('users.teams');
+    Route::livewire('/settings', 'settings.index')->name('settings.index');
+    Route::livewire('/settings/audit', 'settings.audit')->name('settings.audit');
 });
