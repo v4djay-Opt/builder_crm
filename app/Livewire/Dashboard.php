@@ -30,7 +30,7 @@ class Dashboard extends Component
 
         $kpis = [
             'leads' => DB::table('leads')->where('tenant_id', $tenantId)->whereBetween('created_at', [$from, $to])->count(),
-            'visits' => DB::table('visits')->where('tenant_id', $tenantId)->where('status', 'completed')->whereBetween('completed_at', [$from, $to])->count(),
+            'visits' => DB::table('site_visits')->where('tenant_id', $tenantId)->where('status', 'completed')->whereBetween('completed_at', [$from, $to])->count(),
             'bookings' => DB::table('bookings')->where('tenant_id', $tenantId)->whereIn('status', ['booked', 'completed'])->whereBetween('created_at', [$from, $to])->count(),
             'collections' => (int) DB::table('payments')->where('tenant_id', $tenantId)->where('status', 'posted')->whereBetween('payment_date', [$this->dateFrom, $this->dateTo])->sum('amount_paise'),
             'overdue' => (int) DB::table('instalments')->where('tenant_id', $tenantId)->whereNotNull('due_date')->where('due_date', '<', now()->toDateString())
@@ -45,9 +45,9 @@ class Dashboard extends Component
             ->join('pipeline_stages', 'pipeline_stages.id', '=', 'leads.stage_id')
             ->where('leads.tenant_id', $tenantId)
             ->whereIn('leads.status', ['open', 'unassigned'])
-            ->selectRaw('pipeline_stages.name as stage, pipeline_stages.sequence, COUNT(*) as total')
-            ->groupBy('pipeline_stages.id', 'pipeline_stages.name', 'pipeline_stages.sequence')
-            ->orderBy('pipeline_stages.sequence')
+            ->selectRaw('pipeline_stages.name as stage, pipeline_stages.sort_order, COUNT(*) as total')
+            ->groupBy('pipeline_stages.id', 'pipeline_stages.name', 'pipeline_stages.sort_order')
+            ->orderBy('pipeline_stages.sort_order')
             ->get();
 
         // monthly collections — last 6 months

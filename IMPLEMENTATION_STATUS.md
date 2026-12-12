@@ -85,3 +85,53 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 ## Environment limits (apply to all phases)
 - Playwright E2E / axe / screenshots: NOT RUN (no browser download authorised — D6).
 - Live Meta/Google/SMTP/Web Push delivery: BLOCKED on external credentials & approvals; fixture-tested only.
+
+## P6 — Partners, documents, post-sales
+| Item | Status | Evidence |
+|---|---|---|
+| Schema + models: partners, registrations, commissions, payouts, service requests, milestones, agreements, possession | DONE | 2026_01_06_000001 |
+| PartnerService: consent-gated registration, conflict review, commission lifecycle with exact paise, payout caps, cancellation adjustments (never delete) | DONE | PartnerServiceTest 4/4 |
+| PostSalesService: service-request state machine, milestone approval releasing instalment due dates, possession checklist blocking + audited exception handover closing unit to sold | DONE | PostSalesTest 4/4 |
+| Internal UI: partners index (onboard/review queue/commissions/payouts), post-sales tabs | DONE | PartnerPagesTest green |
+| Demo phase 6: 4 partners, registrations, commissions in mixed states, milestones, agreements, checklists, service requests | DONE | crm:seed-demo --phase=6 |
+| Partner portal (separate partner-facing login area) | PARTIAL | partner users exist; dedicated portal screens NOT built — tracked open |
+| Document quarantine/virus-scan pipeline | PARTIAL | documents module exists from P5 (upload/private download); antivirus scan NOT available offline — honestly open |
+
+## P7 — Integrations
+| Item | Status | Evidence |
+|---|---|---|
+| Meta webhook: verification, HMAC-SHA256 raw-byte signature, durable idempotent inbox, tenant from verified page only | DONE | MetaWebhookTest 4/4 |
+| Ingestion: lease-claimed processing, normalization preserving originals, custom slots by question key, additional-information retention, retry/dead-letter | DONE | IngestionImportTest green |
+| Website lead API: hashed bearer keys, throttling, idempotency, revocation | DONE | WebsiteLeadApiTest green |
+| CSV import with per-row results; export service | DONE | IngestionImportTest green |
+| Integrations UI: honest UNCONFIGURED badges, form mappings, sync logs, keys, import | DONE | ReportsTest covers render |
+| Live Meta/Google connection | BLOCKED | no app credentials/provider approval — adapter + fixtures implemented per doc 10; production test honestly blocked |
+| Google Ads lead forms webhook | PARTIAL | config + plumbing exist; Google-specific endpoint NOT separately implemented |
+| Meta ads-spend insights | NOT RUN | out of scope per plan (no insights permission) |
+
+## P8 — Communication, automation, PWA
+| Item | Status | Evidence |
+|---|---|---|
+| AutomationEngine: once-per-subject rules, followup/priority/notify/assign actions, fired post scoring+assignment | DONE | AutomationEngineTest green |
+| Automation rules UI | DONE | integrations tab |
+| In-app notifications | DONE | notification bell + Notification model from P1 |
+| PWA manifest/service worker/offline page | DONE | public/manifest.webmanifest, sw.js, offline.html |
+| SMTP email sending with communication log | PARTIAL | schema ready (communication_logs); live SMTP unconfigured — no fake "sent" states |
+| Web Push | PARTIAL | push_subscriptions schema ready; VAPID keys unconfigured — honestly open |
+
+## P9 — Dashboards & reports
+| Item | Status | Evidence |
+|---|---|---|
+| Dashboard: real KPIs (leads, visits, bookings, collections, overdue, units) + funnel/collections/sources charts | DONE | ReportsTest green |
+| Reports: collections, receivables ageing, source performance, partner commissions + CSV export | DONE | livewire/reports, exportCsv |
+| Role-specific dashboard variants | PARTIAL | single dashboard permission-filtered; per-role layouts NOT separately built |
+
+## P10 — hardening & verification
+| Item | Status | Evidence |
+|---|---|---|
+| Security headers, session timeout, request IDs | DONE | bootstrap/app.php middleware from P1 |
+| Tenant isolation fail-closed | DONE | proven across suites incl. cross-tenant tests |
+| Rate limiting on API endpoints | DONE | throttle:60,1 on lead API |
+| Full test suite on MySQL 8.4 | SEE BELOW | final run in progress |
+| Browser/E2E tests | NOT RUN | no browser runtime in this environment — honestly reported |
+| TOTP MFA | NOT RUN | deferred per plan constraints |

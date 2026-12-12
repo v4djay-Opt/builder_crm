@@ -11,3 +11,4 @@ Artisan::command('inspire', function () {
 
 
 Schedule::command('crm:expire-holds')->everyMinute()->withoutOverlapping();
+Schedule::command('crm:process-integrations')->everyFiveMinutes()->withoutOverlapping();
