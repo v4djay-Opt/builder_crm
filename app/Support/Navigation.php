@@ -30,6 +30,7 @@ class Navigation
             ['route' => 'partners.index', 'label' => 'Channel Partners', 'icon' => 'partners', 'perm' => 'partner.manage'],
             ['route' => 'documents.index', 'label' => 'Documents', 'icon' => 'documents', 'perm' => 'document.read'],
             ['route' => 'postsales.index', 'label' => 'Post-Sales', 'icon' => 'postsales', 'perm' => 'postsales.manage'],
+            ['route' => 'integrations.index', 'label' => 'Integrations', 'icon' => 'integrations', 'perm' => 'integration.manage'],
             ['route' => 'reports.index', 'label' => 'Reports', 'icon' => 'reports', 'perm' => 'report.read'],
             ['route' => 'users.index', 'label' => 'Users & Roles', 'icon' => 'users-cog', 'perm' => 'user.manage'],
             ['route' => 'settings.index', 'label' => 'Settings', 'icon' => 'settings', 'perm' => 'settings.manage'],

@@ -111,6 +111,13 @@ class LeadIntakeService
             $owner = $this->assignment->assign($lead);
             $lead->refresh();
 
+            // automation rules fire after scoring/assignment so owner-based actions work
+            try {
+                app(\App\Domain\Automation\AutomationEngine::class)->fire('lead.created', $lead);
+            } catch (\Throwable $automationError) {
+                report($automationError); // automation failure never blocks intake
+            }
+
             LeadActivityService::record($lead->id, 'created', [
                 'channel' => $channel, 'source' => $lead->source, 'owner' => $owner?->id,
             ]);

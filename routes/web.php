@@ -59,4 +59,7 @@ Route::middleware(['auth', 'tenant'])->group(function () {
         // P6 — partners & post-sales
         Route::get('/partners', \App\Livewire\Partners\Index::class)->name('partners.index');
         Route::get('/post-sales', \App\Livewire\PostSales\Index::class)->name('postsales.index');
+
+        // P7/P8 — integrations & automation
+        Route::get('/integrations', \App\Livewire\Integrations\Index::class)->name('integrations.index');
 });
