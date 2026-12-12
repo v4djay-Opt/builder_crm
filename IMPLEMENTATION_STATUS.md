@@ -15,8 +15,20 @@ Started 2026-12-12. All tests run on MySQL 8.4.3 (`builder_crm_test`).
 | phpstan/pint config | DONE | phpstan.neon |
 | git init | DONE | local only, never pushed |
 
-## P1 — Foundation — IN PROGRESS
-## P2 — Projects & inventory — pending
+## P1 — Foundation — DONE (36/36 suite green, see git log)
+## P2 — Projects & inventory
+| Item | Status | Evidence |
+|---|---|---|
+| Migration: projects/towers/floors/configs/units/price_versions/holds/occupancy/status_history | DONE | 2026_01_02_000001 |
+| InventoryService: row-lock state machine, 409 conflicts, deadlock retry, expiry-in-lock | DONE | app/Domain/Inventory/InventoryService.php |
+| Hold create/release/expire, block/unblock, booking occupancy, sold lock | DONE | InventoryServiceTest 10/10 |
+| Scheduler crm:expire-holds every minute + ExpireStaleHoldsJob | DONE | routes/console.php |
+| Inventory matrix UI (status donut, value bars, legend w/ labels, unit drawer, hold confirm) | DONE | livewire/inventory |
+| Projects list + detail (towers, configs, unit generator wizard, price versions, archive) | DONE | livewire/projects |
+| Demo phase 2: 2 projects, 3 towers, 128+ units, launch+revision price versions | DONE | DemoSeedProjects |
+| Smoke tests: /inventory /projects render, guest redirect | DONE | InventorySmokeTest 4/4 |
+| Full suite | DONE | 36/36 passing on MySQL 8.4 |
+| Live unit concurrency (two HTTP processes) | PARTIAL | proven via row-lock + unique key + 409 unit tests; multi-process HTTP race not separately scripted |
 ## P3 — Leads & sales — pending
 ## P4 — Bookings & customers — pending
 ## P5 — Payments & documents — pending
