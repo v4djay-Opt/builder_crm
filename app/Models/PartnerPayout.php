@@ -31,4 +31,14 @@ class PartnerPayout extends Model
         'inspection_done' => 'boolean',
         'documents_complete' => 'boolean',
     ];
+
+    public function partner() : \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Partner::class, 'partner_id');
+    }
+
+    public function commission() : \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(PartnerCommission::class, 'partner_commission_id');
+    }
 }

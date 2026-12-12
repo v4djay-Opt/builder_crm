@@ -35,4 +35,9 @@ class PartnerCommission extends Model
         'inspection_done' => 'boolean',
         'documents_complete' => 'boolean',
     ];
+
+    public function registration() : \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(PartnerRegistration::class, 'partner_registration_id');
+    }
 }

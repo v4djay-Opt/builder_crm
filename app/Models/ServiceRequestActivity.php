@@ -31,4 +31,9 @@ class ServiceRequestActivity extends Model
         'inspection_done' => 'boolean',
         'documents_complete' => 'boolean',
     ];
+
+    public function serviceRequest() : \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(ServiceRequest::class, 'service_request_id');
+    }
 }

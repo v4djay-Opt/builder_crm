@@ -31,4 +31,9 @@ class PossessionChecklist extends Model
         'inspection_done' => 'boolean',
         'documents_complete' => 'boolean',
     ];
+
+    public function booking() : \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Booking::class, 'booking_id');
+    }
 }

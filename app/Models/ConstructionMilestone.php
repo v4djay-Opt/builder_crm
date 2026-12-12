@@ -31,4 +31,14 @@ class ConstructionMilestone extends Model
         'inspection_done' => 'boolean',
         'documents_complete' => 'boolean',
     ];
+
+    public function project() : \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Project::class, 'project_id');
+    }
+
+    public function tower() : \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Tower::class, 'tower_id');
+    }
 }
