@@ -29,7 +29,7 @@ class DemoSeedPartners extends Seeder
         $admin = Membership::where('tenant_id', $tenant->id)->whereHas('user', fn ($q) => $q->where('email', 'admin.demo@example.test'))->firstOrFail();
         app(TenantContext::class)->set($tenant, $admin, $admin->user);
 
-        if (Partner::withoutTenantScope()->where('tenant_id', $tenant->id)->count() >= 2) {
+        if (\App\Models\PartnerRegistration::withoutTenantScope()->where('tenant_id', $tenant->id)->count() >= 4) {
             return;
         }
 
@@ -74,7 +74,7 @@ class DemoSeedPartners extends Seeder
             }
             $partner = $partners[$pi % 4];
             $reg = $service->register($partner, [
-                'customer_name' => $contact->full_name,
+                'customer_name' => $contact->name,
                 'customer_phone' => $contact->phone_e164 ?? '+91987654'.str_pad((string) (400 + $pi), 4, '0', STR_PAD_LEFT),
                 'consent_confirmed' => true,
                 'project_id' => $booking->project_id,

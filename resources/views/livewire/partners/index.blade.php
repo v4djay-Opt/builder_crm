@@ -67,7 +67,7 @@
                         @forelse($commissions as $commission)
                             <tr class="{{ $commission->amount_paise < 0 ? 'text-red-700' : '' }}">
                                 <td class="px-4 py-2">{{ $commission->partner->company_name }}</td>
-                                <td class="px-4 py-2">{{ $commission->booking?->customer?->contact?->full_name ?? '—' }}</td>
+                                <td class="px-4 py-2">{{ $commission->booking?->customer?->contact?->name ?? '—' }}</td>
                                 <td class="px-4 py-2">{{ \App\Support\Money::format($commission->amount_paise) }}</td>
                                 <td class="px-4 py-2">{{ \App\Support\Money::format($commission->paid_paise) }}</td>
                                 <td class="px-4 py-2"><span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs">{{ str_replace('_', ' ', $commission->status) }}</span></td>

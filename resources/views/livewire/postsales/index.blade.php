@@ -26,7 +26,7 @@
                     @forelse($requests as $request)
                         <tr>
                             <td class="px-4 py-2 font-medium text-gray-800">{{ $request->subject }}</td>
-                            <td class="px-4 py-2">{{ $request->customer?->contact?->full_name ?? '—' }}</td>
+                            <td class="px-4 py-2">{{ $request->customer?->contact?->name ?? '—' }}</td>
                             <td class="px-4 py-2">{{ ucfirst($request->type) }}</td>
                             <td class="px-4 py-2"><span class="text-xs {{ $request->priority === 'high' ? 'text-red-600 font-medium' : 'text-gray-500' }}">{{ ucfirst($request->priority) }}</span></td>
                             <td class="px-4 py-2"><span class="rounded-full px-2 py-0.5 text-xs {{ $request->status === 'closed' ? 'bg-gray-100 text-gray-500' : ($request->status === 'resolved' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700') }}">{{ str_replace('_', ' ', $request->status) }}</span></td>
@@ -80,7 +80,7 @@
                 <tbody class="divide-y divide-gray-100">
                     @forelse($agreements as $agreement)
                         <tr>
-                            <td class="px-4 py-2 font-medium text-gray-800">{{ $agreement->booking->customer->contact->full_name ?? '—' }}</td>
+                            <td class="px-4 py-2 font-medium text-gray-800">{{ $agreement->booking->customer->contact->name ?? '—' }}</td>
                             <td class="px-4 py-2"><span class="rounded-full bg-navy-50 px-2 py-0.5 text-xs text-navy-700">{{ str_replace('_', ' ', $agreement->status) }}</span></td>
                             <td class="px-4 py-2 text-gray-500">{{ $agreement->signed_at ? \Illuminate\Support\Carbon::parse($agreement->signed_at)->format('d M Y') : '—' }}</td>
                             <td class="px-4 py-2 text-right">
@@ -99,7 +99,7 @@
                 <div class="card">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <span class="font-semibold text-gray-800">{{ $checklist->booking->customer->contact->full_name ?? '—' }}</span>
+                            <span class="font-semibold text-gray-800">{{ $checklist->booking->customer->contact->name ?? '—' }}</span>
                             <span class="text-xs text-gray-400"> · Unit {{ $checklist->booking->unit->unit_number ?? '—' }}</span>
                             <span class="ml-2 rounded-full px-2 py-0.5 text-xs {{ $checklist->status === 'handed_over' ? 'bg-emerald-100 text-emerald-700' : ($checklist->status === 'ready' ? 'bg-navy-100 text-navy-700' : 'bg-gray-100 text-gray-500') }}">{{ str_replace('_', ' ', $checklist->status) }}</span>
                         </div>
@@ -132,7 +132,7 @@
                     <select wire:model="requestBookingId" class="input">
                         <option value="">Select booking…</option>
                         @foreach($bookings as $booking)
-                            <option value="{{ $booking->id }}">{{ $booking->customer->contact->full_name ?? 'Customer' }} — {{ $booking->unit->unit_number ?? '' }}</option>
+                            <option value="{{ $booking->id }}">{{ $booking->customer->contact->name ?? 'Customer' }} — {{ $booking->unit->unit_number ?? '' }}</option>
                         @endforeach
                     </select>
                     <select wire:model="requestType" class="input">
