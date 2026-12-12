@@ -1,0 +1,25 @@
+# 15 — Security, privacy and threat model
+
+## Threats and controls
+| Threat | Mandatory controls |
+|---|---|
+| Account takeover | Modern password hashing Argon2id, breached/common password rejection where practical, rate limits by IP+account, safe error messages, one-time hashed reset tokens, revoke sessions, optional TOTP MFA for privileged users with recovery codes and documented setup; do not claim MFA if not implemented |
+| Session theft/fixation | Laravel database-backed server sessions with framework-managed opaque session ID and encrypted cookie; Secure, HttpOnly, SameSite=Lax/Strict as appropriate; regenerate on login/switch/privilege change; idle and absolute timeout; server revocation; no localStorage tokens; CSRF protection for unsafe methods |
+| Tenant/project/owner leakage | Tenant context from verified session membership; server policy check and scoped queries across API, server components, counts, reports, search, job payload, files and exports; composite FK; negative tests; no trust of supplied tenant IDs |
+| Privilege escalation | RBAC deny by default, active membership, re-auth for high risk, no self grant, protected last admin, role edit audit, server checks for every action; least privilege DB accounts |
+| Injection/XSS | Parameterized ORM/SQL, validation and DTO allowlist, sanitize templates/rich text, encode output, CSP, no unsafe eval; safe URL schemes and redirects |
+| Webhook spoof/replay | Raw HMAC signature, time/nonce as appropriate, secret compare, durable idempotency, bounded size/rate limits, Page ownership verified, no caller tenant; retry only validated stored event |
+| Secret exposure | Runtime env + encrypted tenant credentials (authenticated encryption AES-256-GCM with random nonce + version/key ID; envelope/key management where available); never print token/SMTP password; key rotation with re-encrypt strategy; redact logs, secrets scanning, `.gitignore` |
+| SSRF/egress abuse | Meta/Google host allowlists; no arbitrary URL fetching; SMTP configured host policy and private IP deny, validate resolution and prevent rebinding; file path allowlists; timeout/size limits |
+| Malicious uploads | MIME magic bytes and file size/extension allowlist; private quarantine + scan; reject executable, HTML/SVG and polyglot risk; no path traversal; authorized download; attachment headers and nosniff |
+| Double booking/payment | Transactions and DB uniqueness, concurrency tests, expected version, idempotency keys, immutable ledger and approved reversal; cannot edit audit log |
+| Abuse/DoS | Rate limits, upload/import caps, paginated queries, worker quotas/backoff, limited concurrency and queue monitoring; no unbounded exports or arbitrary expensive queries |
+| PII leak | Minimize data, restricted KYC/lead raw answers, permission-based masks, encryption at rest and backups, no PII in push/logs/demo, export/download audits and expiry |
+
+## Privacy and audit
+Capture consent/provenance and opt-out where relevant; transparent privacy notice and data processing terms to be provided by operator. Admin-controlled retention by record class (provider raw data, logs, exports, leads, financial/contract documents); proposed demo defaults only: export TTL 24h, job diagnostic logs 30d, raw lead retention 90d subject to approved policy/provider requirements; financial/legal retention must be decided with client. Support authorized access/correction/deletion or anonymization request workflow with audit, legal hold and reference integrity; no blind deletion of receipts. Do not store unnecessary ID numbers in logs; restrict KYC file access; no real KYC in demo. Provide data deletion endpoint/process required by Meta where applicable. Data protection legal requirements must be verified before production; do not claim automatic compliance.
+
+Audit immutable append-only with tenant, actor/service, action, resource ID, timestamp, request ID, safe diff (redact values/secrets), outcome and reason. Record login/security, role changes, assignment/stage changes, inventory holds, booking approvals/cancellations, posted/reversed payments, docs downloads, imports/exports, integration settings, mapping versions and automation actions. Audit read permission restricted, no update/delete app endpoint. Sensitive failures logged safely. Set production headers HSTS after verified HTTPS, CSP with tested allowlists, frame-ancestors deny, nosniff, referrer policy; avoid public debug/error details. Protect admin endpoints and backups. No public database ports in production.
+
+## Release gate
+Use OWASP ASVS-inspired checklist, dependency audit and secret scan, authorization matrix tests including IDOR/list/report/worker/file; CSRF, session expiry/revocation, brute force, injection, malicious upload, webhook signature, replay, SSRF target rejection and concurrency. Fix critical/high security issues or explicitly block production. Run fresh backup restore on isolated DB/files and verify financial/inventory invariants. Document remaining risk and manual review. No fake “100% secure” or certification claims. Never bypass security for Cursor convenience.
